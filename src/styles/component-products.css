@@ -1,0 +1,20 @@
+/* Product-type photography and enquiry showcase */
+.detail-heading .component-section-intro{max-width:620px;font-size:14px;line-height:1.6;color:#5f6871;margin-top:13px}
+.component-product-grid{gap:16px;align-items:stretch}
+.component-product-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #d9dbda;box-shadow:0 10px 32px rgba(9,17,25,.045);transition:transform .26s ease,box-shadow .26s ease}
+.component-product-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(9,17,25,.13)}
+.component-product-image{height:250px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#e9ecee,#cfd4d8);display:grid;place-items:center}
+.component-product-image img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.component-product-card:hover .component-product-image img{transform:scale(1.075)}
+.component-product-number{position:absolute;top:16px;left:16px;padding:6px 10px;background:#f3a712;color:#0b1018;font-size:11px;font-weight:800}
+.component-product-fallback{display:flex;flex-direction:column;align-items:center;gap:12px;color:#66737d;text-align:center;font-size:10px;letter-spacing:.08em}
+.component-product-info{padding:26px;display:flex;flex-direction:column;align-items:flex-start;flex:1;gap:11px}
+.component-product-kicker{color:#9b711a;font-size:10px;font-weight:700;letter-spacing:.13em}
+.component-product-info h3{color:#111822;font-size:clamp(29px,2.5vw,40px);line-height:.96;letter-spacing:-.025em}
+.component-product-info p{font-size:12px;line-height:1.65;color:#66717a;max-width:35ch}
+.component-product-link{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#121923;color:#fff;width:100%;min-height:46px;padding:12px 14px;margin-top:auto;font-size:11px;font-weight:800;letter-spacing:.03em;transition:background .22s}
+.component-product-link svg{color:#f3a712}
+.component-product-link:hover{background:#283541}
+.component-product-credit{font-size:10px;color:#697783;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+@media(max-width:900px){.component-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.component-product-grid{grid-template-columns:1fr}.component-product-image{height:230px}.component-product-card{min-height:0}.component-product-info{padding:23px}}
