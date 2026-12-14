@@ -2,7 +2,19 @@
 export const carBrandMarks:Record<string,string>={
  'Mercedes-Benz':'mercedes-benz','BMW':'bmw','Audi':'audi','Land Rover':'land-rover','MINI':'mini','Porsche':'porsche','Volkswagen':'volkswagen','Volvo':'volvo','Jaguar':'jaguar'
 };
-export function vehicleLogo(name:string):string|null {const slug=carBrandMarks[name];return slug?`/assets/vehicle-logos/${slug}.svg`:null}
+/** Manufacturer-published public brand sources where identifiable.
+ * Other marks remain local third-party reference vectors pending client-approved files.
+ * Publication rights must be checked before commercial launch.
+ */
+const manufacturerPublished:Record<string,string>={
+ 'Audi':'https://static.audi.com/assets/images/frontend/rings18-2GJCA2FU.svg',
+ 'Porsche':'https://raw.githubusercontent.com/porsche-design-system/porsche-design-system/main/packages/assets/projects/crest/src/porsche-crest@2x.webp',
+ 'Volvo':'https://www.volvocars.com/static/shared/images/volvo-spread-wordmark.svg'
+};
+export function vehicleLogo(name:string):string|null {
+ const slug=carBrandMarks[name];
+ return manufacturerPublished[name]??(slug?`/assets/vehicle-logos/${slug}.svg`:null);
+}
 export type PartPhoto={src:string;source:string;label:string};
 export const partPhotography:Record<string,PartPhoto>={
  engine:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Car%20engine%2001.jpg?width=900",source:"https://commons.wikimedia.org/wiki/File:Car_engine_01.jpg",label:"Automotive engine"},
