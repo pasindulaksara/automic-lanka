@@ -1,2 +1,3 @@
-# Hero photo licenses and credits
-Opening Mercedes: supplied concept visual. Remaining hero cars are references served via Wikimedia Commons, filenames located in src/features/home/data/heroVehicles.ts. Review author/license/attribution per photo before commercial deployment. Manufacturer logos identify vehicle makes and do not imply manufacturer endorsement.
+# Automic Lanka image usage (demo)
+
+Mercedes creative: previously supplied client project artwork. BMW M4: image served by BMW's scene7 asset host. Audi RS 6: DonanımHaber editorial photo. Porsche 911: Porsche configurator image. These are concept/demo references; obtain permission or client-approved alternatives for commercial publication. Manufacturer marks are stored as the existing SVGs in public/assets/vehicle-logos. Those files were obtained from a third-party logo collection, **not** from official manufacturer sites. Replace with manufacturer-authorized source artwork before client launch. There is no claim that Automic Lanka is an authorized vehicle manufacturer dealer.

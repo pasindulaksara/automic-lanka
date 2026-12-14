@@ -1,0 +1,29 @@
+/* Cinematic transparent-to-solid navigation and carefully composed hero */
+.site-header{transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+.site-header--transparent{background:linear-gradient(180deg,rgba(3,6,10,.55),rgba(3,6,10,0))!important;border-bottom-color:transparent!important;backdrop-filter:none!important}
+.site-header--solid{background:rgba(7,10,14,.96)!important;border-bottom-color:rgba(255,255,255,.11)!important;backdrop-filter:blur(22px)!important;box-shadow:0 6px 30px rgba(0,0,0,.16)}
+.site-header--scrolled{height:70px}
+.hero--carousel .hero-content{width:min(90%,1550px);padding-top:clamp(160px,21vh,240px);max-width:none}
+.hero--carousel .hero-content h1{font-size:clamp(70px,7vw,132px);line-height:.84;max-width:630px;letter-spacing:-.045em;margin:20px 0 26px}
+.hero--carousel .hero-content h1 span{color:var(--gold)}
+.hero--carousel .hero-content p{font-size:clamp(13px,1vw,16px);max-width:420px;color:#e1e5ea;line-height:1.7}
+.hero--carousel .hero-buttons{margin-top:28px}
+.hero--carousel .hero-slide img{object-fit:cover;filter:brightness(.94) saturate(.96)}
+.hero--carousel .hero-car-overlay{background:linear-gradient(90deg,rgba(2,4,8,.94) 0%,rgba(2,4,8,.79) 22%,rgba(2,4,8,.3) 47%,rgba(2,4,8,.03) 72%),linear-gradient(0deg,rgba(1,3,6,.68) 0%,transparent 22%);}
+.hero--carousel .hero-carousel-nav{right:4.6%;bottom:82px;border:1px solid rgba(255,255,255,.16);background:rgba(7,11,16,.8)}
+.hero--carousel .hero-bottom{bottom:25px}
+/* Show existing actual full-color vector marks without white rectangular badges */
+.vehicle-carousel-card .vehicle-mark,.vehicle-selection .vehicle-mark{border-radius:50%;background:rgba(242,244,247,.95)!important;width:104px;height:104px;padding:24px;max-width:none}
+.vehicle-carousel-card .vehicle-mark img,.vehicle-selection .vehicle-mark img{filter:none!important;width:100%;height:100%;object-fit:contain}
+.vehicle-carousel-card{align-items:center;text-align:center;min-height:225px;padding:18px 20px}
+.vehicle-carousel-card .vehicle-carousel-num{align-self:flex-start}
+.vehicle-carousel-card .vehicle-carousel-name{font-size:14px}
+.vehicle-carousel-card>svg{align-self:flex-end}
+.vehicle-selection .vehicle-mark{width:62px;height:62px;padding:12px}
+.hero-carousel-current .vehicle-mark{background:rgba(245,247,249,.94);border-radius:50%;width:52px;height:52px;padding:12px}
+.hero-carousel-current .vehicle-mark img{filter:none!important;max-height:100%;max-width:100%}
+.hero-image-unavailable{height:100%;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 50%,#2b313d,#090d14 65%)}
+.hero-image-unavailable .vehicle-mark{width:220px;height:220px;background:rgba(248,249,250,.95);padding:38px;border-radius:50%}
+.hero-image-unavailable .vehicle-mark img{max-height:100%;max-width:100%;filter:none}
+@media(max-width:920px){.hero--carousel .hero-content{padding-top:170px}.hero--carousel .hero-content h1{font-size:clamp(61px,8.5vw,102px);max-width:500px}.hero--carousel .hero-car-overlay{background:linear-gradient(90deg,rgba(3,5,8,.91),rgba(3,5,8,.25))}.site-header--scrolled{height:73px}}
+@media(max-width:640px){.hero--carousel .hero-content{padding-top:145px}.hero--carousel .hero-content h1{font-size:clamp(62px,14vw,92px);max-width:360px}.hero--carousel .hero-content p{max-width:350px;font-size:12px}.hero--carousel .hero-carousel-nav{bottom:68px;left:5%;right:5%}.hero--carousel .hero-car-overlay{background:linear-gradient(0deg,rgba(2,4,8,.95),rgba(2,4,8,.64) 42%,rgba(2,4,8,.24) 100%)}.vehicle-carousel-card .vehicle-mark{width:84px;height:84px;padding:18px}}
