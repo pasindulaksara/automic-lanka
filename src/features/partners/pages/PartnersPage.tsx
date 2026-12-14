@@ -1,8 +1,19 @@
-import { Link } from 'react-router-dom';
-import { ArrowUpRight, Send } from 'lucide-react';
+import {Link} from 'react-router-dom';
+import {ArrowUpRight} from 'lucide-react';
 import PageHero from '@/components/ui/PageHero';
 import PageWrap from '@/components/ui/PageWrap';
-import ArrowLink from '@/components/ui/ArrowLink';
-import Reveal from '@/components/ui/Reveal';
-
-export default function Partners(){return <PageWrap title="Partners & Distributors"><PageHero kicker="DISTRIBUTOR BRANDS / OUR SUPPLY CONNECTIONS" title="PARTS WITH" emphasis="A PEDIGREE." description="Aftermarket supplier brands presented in Automic Lanka's business materials. We can help you enquire about the right components for your vehicle."/><section className="partners-page"><div className="partners-heading"><span className="eyebrow gold">BRANDS FEATURED BY AUTOMIC LANKA</span><h2>BEHIND EVERY<br/><em>GOOD REPLACEMENT.</em></h2></div><div className="partner-grid">{[{name:'FREY',sub:'AUTO PARTS',n:'01'},{name:'RACEORLY',sub:'AFTERMARKET COMPONENTS',n:'02'},{name:'VIKA',sub:'AUTOMOTIVE COMPONENTS',n:'03'}].map(p=><Link className="partner-box" to={'/partners/'+p.name.toLowerCase()} key={p.name}><span>{p.n} / SUPPLY BRAND</span><h3>{p.name}</h3><strong>{p.sub}</strong><div className="partner-bottom">VIEW SUPPLIER PROFILE <ArrowUpRight size={17}/></div></Link>)}</div><p className="verification-note">Automic Lanka's printed card labels these names as “Authorized Distributorships.” Independent verification of current appointments, certification scopes and product-specific warranties is pending before public launch.</p><div className="partner-bottom-cta"><div><h2>THE RIGHT BRAND.<br/><em>THE RIGHT FIT.</em></h2><p>Send us your part number or vehicle details and ask about sourcing options.</p></div><Link className="btn btn-gold" to="/contact">ASK OUR TEAM <ArrowUpRight size={18}/></Link></div></section></PageWrap>}
+import SupplierLogo from '../components/SupplierLogo';
+import {partners} from '../partners';
+export default function PartnersPage(){return <PageWrap title="Partners & Distributors">
+ <PageHero kicker="SUPPLIER BRANDS / THE AUTOMIC NETWORK" title="QUALITY HAS" emphasis="A NAME." description="Meet the aftermarket brands featured on Automic Lanka's printed company card."/>
+ <section className="partners-page">
+  <div className="partners-heading"><span className="eyebrow gold">OUR FEATURED DISTRIBUTOR BRANDS</span><h2>THE PEOPLE<br/><em>BEHIND THE PARTS.</em></h2></div>
+  <div className="partner-grid">{partners.map((p,i)=><Link className="partner-box partner-box--logo" to={`/partners/${p.slug}`} key={p.slug}>
+   <span>{String(i+1).padStart(2,'0')} / SUPPLIER PROFILE</span>
+   <SupplierLogo slug={p.slug as 'frey'|'raceorly'|'vika'}/>
+   <h3>{p.name}</h3><strong>{p.type}</strong>
+   <div className="partner-bottom">EXPLORE BRAND <ArrowUpRight size={17}/></div>
+  </Link>)}</div>
+  <p className="verification-note">Logos were cropped from the business card supplied by Automic Lanka. The card states “Authorized Distributorships”; current formal authorization and certification scope should be verified before launch.</p>
+  <div className="partner-bottom-cta"><div><h2>FIND YOUR<br/><em>RIGHT FIT.</em></h2><p>Ask about brand availability, compatibility and special orders.</p></div><Link className="btn btn-gold" to="/contact">ENQUIRE NOW <ArrowUpRight size={18}/></Link></div>
+ </section></PageWrap>}

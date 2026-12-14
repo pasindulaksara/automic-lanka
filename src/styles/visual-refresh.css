@@ -1,0 +1,50 @@
+/* Automic Lanka visual improvements — carousel, branded supplier marks, real category photographs */
+.vehicle-carousel{padding:26px 5% 40px;background:#0b1016;color:#fff}
+.carousel-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:22px}
+.carousel-heading p{color:#9da7b3;font-size:13px;margin-top:10px}
+.carousel-controls{display:flex;gap:9px}
+.carousel-controls button{display:grid;place-items:center;width:46px;height:46px;border:1px solid #49535d;background:transparent;color:#fff;transition:background .2s}
+.carousel-controls button:hover,.carousel-controls button:focus-visible{background:var(--gold);color:#10151a}
+.vehicle-carousel-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vehicle-carousel-card{background:#151b24;min-height:185px;border:1px solid #353f49;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;transition:background .25s,border-color .25s,transform .25s}
+.vehicle-carousel-card:hover{border-color:#e8a21c;transform:translateY(-4px)}
+.vehicle-carousel-num{font-size:10px;color:#a3acb7;letter-spacing:.18em}
+.vehicle-mark{display:flex;align-items:center;justify-content:center;width:100%;height:68px;max-width:140px}
+.vehicle-mark img{max-height:62px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);transition:filter .25s,transform .25s}
+.vehicle-carousel-card:hover .vehicle-mark img{filter:none;transform:scale(1.06)}
+.vehicle-mark strong{font:700 24px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.vehicle-carousel-name{font-size:12px;color:#d9dee6;font-weight:700;margin-top:auto}
+.vehicle-carousel-card>svg{align-self:flex-end;color:var(--gold)}
+.carousel-progress{display:flex;gap:6px;justify-content:center;margin:20px 0 0}
+.carousel-progress button{border:0;width:22px;height:3px;background:#4c5561;padding:0;transition:background .2s,width .2s}
+.carousel-progress button.active{background:var(--gold);width:40px}
+.product-card--photo .product-photo{height:194px;position:relative;display:block;overflow:hidden;background:linear-gradient(135deg,#e3e8e9,#f6f5f0);color:#121a22}
+.product-photo img{height:100%;width:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .5s}
+.product-card--photo:hover .product-photo img{transform:scale(1.07)}
+.product-photo-index{position:absolute;top:4px;right:15px;font:800 135px "Barlow Condensed";color:rgba(0,0,0,.07);pointer-events:none}
+.product-photo-caption{position:absolute;bottom:8px;left:13px;padding:4px 6px;background:rgba(255,255,255,.9);font-size:8px;letter-spacing:.1em;color:#4b5864}
+.supplier-logo{width:190px;height:70px;background-image:url('/assets/business-card.webp');background-repeat:no-repeat;background-size:1600px 720px;display:block;flex-shrink:0;max-width:100%;filter:contrast(1.18)}
+.supplier-logo--frey{background-position:-319px -552px}
+.supplier-logo--raceorly{background-position:-498px -559px}
+.supplier-logo--vika{background-position:-695px -552px}
+.supplier-logos{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:25px}
+.supplier-logos .supplier-logo{width:162px;height:65px;background-color:#c0d4de}
+.partner-box--logo{min-height:440px}
+.partner-box--logo .supplier-logo{margin:35px 0 12px;transform:scale(1.05);transform-origin:left center}
+.partner-box--logo h3{font-size:clamp(43px,5vw,78px);margin-top:auto;line-height:.95}
+.supplier-feature{background:#111923;color:white;padding:36px;min-height:400px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.supplier-feature>span,.supplier-feature small{font-size:11px;letter-spacing:.12em;color:#c4ccd4}
+.supplier-feature .supplier-logo{transform:scale(1.5);transform-origin:left center;margin:30px 0}
+.about-split--real{background:#eae9e5}
+.about-identity{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:26px;padding:60px 9%;background:#121820;color:white;min-height:520px}
+.about-identity img{width:140px;height:140px;object-fit:contain;background:#f3a712;border-radius:2px}
+.about-identity strong{font:750 clamp(30px,3.4vw,58px)/.95 "Barlow Condensed",sans-serif;letter-spacing:.01em}
+.about-identity>span:last-child{display:flex;gap:10px;align-items:center;color:#aab5c2;font-size:12px}
+.about-text .btn{margin-top:22px}
+.detail-art--photo{background:#eff0ed}
+.detail-art--photo img{object-fit:cover}
+.detail-art--photo span{background:#111923;padding:10px;letter-spacing:.08em}
+.detail-fineprint a{color:#91600c;text-decoration:underline}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:900px){.vehicle-carousel-track{grid-template-columns:repeat(2,minmax(0,1fr))}.supplier-logos{gap:5px}.partner-grid{grid-template-columns:1fr}.about-split--real{grid-template-columns:1fr}}
+@media(max-width:540px){.vehicle-carousel-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vehicle-carousel-card{min-height:152px;padding:12px}.vehicle-mark{height:55px}.vehicle-mark img{max-height:50px}.carousel-heading{align-items:flex-end}.product-card--photo .product-photo{height:180px}.supplier-feature .supplier-logo{transform:scale(1.2)}}
