@@ -1,5 +1,7 @@
-# Visual asset sources and licensing notes
-- Automic Lanka's logo, company card and existing cinematic automotive compositions were provided for this client project. Supplier marks are currently cropped from the supplied company card.
-- Vehicle logo SVGs are sourced from https://github.com/diegojasso/car-logos-SVG . The project includes the original marks for display as vehicle make identifiers, not a claim of OEM endorsement. Consult source license and manufacturer trademark requirements before public use.
-- Automotive parts photos are reference imagery from Wikimedia Commons. Each category page links to the original Commons file page. Before public release review the specific photographer, license, attribution and share-alike terms. These are examples of part types, not photos of the client's live inventory.
-- Partnership authorization, stock, fitment, pricing and warranties need confirmation from the client before publishing as verified claims.
+# Brand assets and licensing
+- The Automic Lanka logo and business card came from the client.
+- Vehicle logos are stored in public/assets/vehicle-logos; they identify compatible makes, not vehicle-maker sponsorship.
+- Supplier logos are loaded from manufacturer-associated public sources, not Wikipedia. FREY logo image is from the brand's Trustpilot profile, RACEORLY image is from a brand-affiliated online image, and the VIKA image is from the manufacturer's Tantivy website.
+- Remote images can fail because of hotlink restrictions or network conditions. SupplierLogo automatically falls back to text. Before production, obtain the original approved high-resolution FREY, Raceorly and VIKA logos from the client/suppliers and store them locally.
+- Supplier product photos are used solely as illustrative references. Request reproduction permission before launching publicly. Parts photographed are not guaranteed Automic Lanka inventory.
+- Formal distributor authorization, certifications, prices, fitment, stock and warranty terms require confirmation.

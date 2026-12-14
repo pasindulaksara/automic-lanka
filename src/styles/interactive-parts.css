@@ -17,3 +17,11 @@
 .vehicle-selection>a{margin-left:auto;display:flex;align-items:center;gap:10px;color:#f3a712;font-size:11px;font-weight:700}
 @media(max-width:900px){.component-visual{min-height:420px}.vehicle-selection{gap:12px}}
 @media(max-width:600px){.component-visual{min-height:320px}.component-visual-photo{width:90%!important;height:70%!important}.vehicle-selection>a{margin-left:0;width:100%}}
+
+/* Replace blurred business-card sprite crops with manufacturer-associated brand artwork. */
+.supplier-logo--official{background:none!important;display:flex;justify-content:center;align-items:center;width:200px;height:100px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background-color:#f2f4f5!important;padding:8px;filter:none}
+.supplier-logo--official img{width:100%;height:100%;object-fit:contain;display:block}
+.supplier-logo--official strong{font:800 26px "Barlow Condensed",sans-serif;color:#111827}
+.supplier-logos .supplier-logo--official{width:166px;height:77px;background-color:#f2f4f5!important}
+.partner-box--logo .supplier-logo--official{transform:none;margin:28px 0 14px;width:100%;max-width:290px;height:128px}
+.supplier-feature .supplier-logo--official{transform:none;width:100%;max-width:390px;height:180px;margin:25px 0}
