@@ -1,0 +1,19 @@
+/* Interactive automotive part visual and carousel */
+.universe-image--interactive{background:radial-gradient(ellipse at 50% 42%,#26303a,#0b1018 60%,#06080c);overflow:hidden}
+.component-visual{height:100%;width:100%;min-height:580px;display:grid;place-items:center;position:relative;animation:part-appear .48s both}
+.component-visual-photo{width:84%!important;height:75%!important;max-width:850px;max-height:550px;object-fit:contain!important;filter:drop-shadow(0 30px 28px rgba(0,0,0,.45));background:transparent}
+.component-visual-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:35px;color:#f3a712;min-height:470px}
+.component-visual-fallback span{text-align:center;color:#e5e8ed;font:700 clamp(27px,3vw,50px) "Barlow Condensed",sans-serif;text-transform:uppercase}
+.component-visual-label{position:absolute;right:20px;bottom:24px;font-size:10px;letter-spacing:.15em;color:#b7bec8}
+.universe-disclaimer{margin:20px auto 0;max-width:1600px;font-size:11px;color:#86919e;line-height:1.5}
+@keyframes part-appear{from{opacity:0;transform:translateY(15px) scale(.965)}to{opacity:1;transform:translateY(0) scale(1)}}
+.vehicle-carousel-card{font-family:inherit;text-align:left;cursor:pointer}
+.vehicle-carousel-card--selected{border-color:#f3a712!important;box-shadow:inset 0 0 0 1px #f3a712}
+.vehicle-selection{border-top:1px solid #39414c;margin-top:22px;padding:18px 10px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.vehicle-selection>span{font-size:10px;color:#9ba4ae;letter-spacing:.14em}
+.vehicle-selection .vehicle-mark{width:80px;height:45px}
+.vehicle-selection .vehicle-mark img{max-height:38px}
+.vehicle-selection strong{color:#fff;font-size:15px}
+.vehicle-selection>a{margin-left:auto;display:flex;align-items:center;gap:10px;color:#f3a712;font-size:11px;font-weight:700}
+@media(max-width:900px){.component-visual{min-height:420px}.vehicle-selection{gap:12px}}
+@media(max-width:600px){.component-visual{min-height:320px}.component-visual-photo{width:90%!important;height:70%!important}.vehicle-selection>a{margin-left:0;width:100%}}
