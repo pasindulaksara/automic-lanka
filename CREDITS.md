@@ -1,6 +1,5 @@
-# Assets, brands and image licensing
-- The Automic Lanka crest and original company card were supplied for this client project.
-- Supplier logos shown in the partner area are crops from the business card (not independently sourced official vector masters).
-- Vehicle brand logos: Wikimedia-sourced SVG logo collection at https://github.com/diegojasso/car-logos-SVG . The underlying logos are third-party trademarks used for vehicle identification, not endorsement. Review each file's Commons page and trademark conditions before deployment.
-- Category reference photos: Wikimedia Commons. Specific source pages are linked from category detail pages. Check each image's license and provide full author attribution, license and changes where required before any commercial/public launch.
-- Component images illustrate types of parts only, not current stock, guaranteed compatibility, product origin or official manufacturer authorization.
+# Visual asset sources and licensing notes
+- Automic Lanka's logo, company card and existing cinematic automotive compositions were provided for this client project. Supplier marks are currently cropped from the supplied company card.
+- Vehicle logo SVGs are sourced from https://github.com/diegojasso/car-logos-SVG . The project includes the original marks for display as vehicle make identifiers, not a claim of OEM endorsement. Consult source license and manufacturer trademark requirements before public use.
+- Automotive parts photos are reference imagery from Wikimedia Commons. Each category page links to the original Commons file page. Before public release review the specific photographer, license, attribution and share-alike terms. These are examples of part types, not photos of the client's live inventory.
+- Partnership authorization, stock, fitment, pricing and warranties need confirmation from the client before publishing as verified claims.
