@@ -1,0 +1,1 @@
+export const navigation: [string,string][] = [['/','Home'],['/about','About Us'],['/products','Parts & Products'],['/partners','Partners & Distributors'],['/imports','Special Imports'],['/contact','Contact Us']];

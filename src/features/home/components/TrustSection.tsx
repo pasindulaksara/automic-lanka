@@ -1,0 +1,6 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, ShieldCheck, PackageSearch, Globe2 } from 'lucide-react';
+import Reveal from '@/components/ui/Reveal';
+import ArrowLink from '@/components/ui/ArrowLink';
+
+export default function TrustSection(){return <section className="trust-section"><div className="trust-copy"><span className="eyebrow gold">A BETTER WAY TO FIND PARTS</span><h2>DON'T KNOW<br/>THE PART NUMBER?<br/><em>WE CAN HELP.</em></h2><p>Tell us your make, model and what needs replacing. If you have a part number or a photo, even better. Our team can discuss compatible options and special orders.</p><Link className="btn btn-dark" to="/contact">TELL US WHAT YOU NEED <ArrowUpRight size={18}/></Link></div><div className="trust-features"><div><span>01</span><PackageSearch size={28}/><h3>FIND THE FIT</h3><p>Start with your vehicle details or the part number.</p></div><div><span>02</span><Globe2 size={28}/><h3>SOURCE ON REQUEST</h3><p>Ask about parts not currently listed in the catalogue.</p></div><div><span>03</span><ShieldCheck size={28}/><h3>BUY WITH CONFIDENCE</h3><p>Discuss product origin, compatibility and applicable warranty terms before purchase.</p></div></div></section>}

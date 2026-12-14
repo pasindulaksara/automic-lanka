@@ -1,0 +1,4 @@
+/* Automic Lanka — details-responsive.css */
+@media(max-width:900px){.detail-overview,.imports-intro,.imports-faq{grid-template-columns:1fr}.component-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.detail-section,.imports-intro,.imports-faq{padding:75px 5%}.component-grid{grid-template-columns:1fr}.component-grid>a{min-height:135px}.detail-art,.partner-monogram{min-height:300px;height:330px}.detail-actions{flex-direction:column}.detail-bottom{flex-direction:column}.detail-heading{margin-top:70px}}
+@media(prefers-reduced-motion:reduce){.fleet-canvas img{filter:none!important}}
