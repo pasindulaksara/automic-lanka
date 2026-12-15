@@ -1,36 +1,44 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, ArrowUpRight, MousePointerClick } from 'lucide-react';
-import { asset, makes } from '@/data/site';
+import { ChevronLeft, ChevronRight, ArrowUpRight, CarFront } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { makes } from '@/data/site';
 import VehicleLogo from '@/components/ui/VehicleLogo';
-import Reveal from '@/components/ui/Reveal';
+import { categories } from '@/data/site';
+
 const featured=makes.filter(m=>m!=='Other make — enquire');
-interface Props {onMakeSelect?:(make:string)=>void; selectedMake?:string}
-export default function BrandFleet({onMakeSelect,selectedMake}:Props){
+interface Props{onMakeSelect?:(make:string)=>void;selectedMake?:string}
+export default function BrandFleet({onMakeSelect,selectedMake='Mercedes-Benz'}:Props){
  const [index,setIndex]=useState(0);
- const [activeMake,setActiveMake]=useState(featured[0]);
- const [autoPlay,setAutoPlay]=useState(true);
- const trackRef=useRef<HTMLDivElement>(null);
- const count=featured.length;
- const move=(by:number)=>{setIndex(i=>(i+by+count)%count);setAutoPlay(false)};
- useEffect(()=>{if(!autoPlay)return;const t=window.setInterval(()=>setIndex(i=>(i+1)%count),4200);return()=>window.clearInterval(t)},[autoPlay,count]);
- useEffect(()=>{if(!trackRef.current||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;trackRef.current.animate([{opacity:.55,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:360,easing:'ease-out'})},[index]);
- const visible=Array.from({length:Math.min(4,count)},(_,i)=>featured[(index+i)%count]);
- const pick=(name:string)=>{setActiveMake(name);setAutoPlay(false);onMakeSelect?.(name);};
- return <section id="european-icons" className="fleet-section" aria-label="European vehicle marques">
-   <div className="fleet-topline"><span>02 / 05</span><span>ONE DESTINATION. MANY MARQUES.</span></div>
-   <Reveal className="fleet-title"><span className="eyebrow gold">EUROPEAN ICONS</span><h2>BUILT TO DRIVE.<br/><span>BUILT TO LAST.</span></h2><p>Choose your vehicle make, then explore the spare-part systems below.</p></Reveal>
-   <div className="fleet-canvas"><img src={asset('european-fleet')} loading="lazy" alt="European automotive fleet in a cinematic studio"/><div className="fleet-shade"/><div className="fleet-label"><span>EUROPEAN ENGINEERING</span><strong>ONE TRUSTED SOURCE.</strong></div></div>
-   <div className="vehicle-carousel">
-    <div className="carousel-heading"><div><span className="eyebrow gold">BROWSE BY VEHICLE MAKE</span><p>Use the arrows to slide. Click a make to explore its parts.</p></div>
-     <div className="carousel-controls"><button type="button" onClick={()=>move(-1)} aria-label="Previous vehicle makes"><ChevronLeft/></button><button type="button" onClick={()=>move(1)} aria-label="Next vehicle makes"><ChevronRight/></button></div>
+ const reduce=useReducedMotion();
+ const active=selectedMake;
+ const shift=(d:number)=>setIndex(i=>(i+d+featured.length)%featured.length);
+ const visible=Array.from({length:Math.min(5,featured.length)},(_,i)=>featured[(index+i)%featured.length]);
+ const choose=(name:string)=>{onMakeSelect?.(name)};
+ return <section id="european-icons" className="fleet-section fleet-section--redesigned">
+  <div className="fleet-topline"><span>02 — FIND YOUR MARQUE</span><span>EUROPEAN SPECIALISTS / OTHER MAKES ON REQUEST</span></div>
+  <div className="fleet-redesign-heading"><div><span className="eyebrow gold">SELECT YOUR VEHICLE</span><h2>THE CAR YOU DRIVE.<br/><em>THE PARTS YOU NEED.</em></h2></div><p>Explore our vehicle coverage and choose a mechanical system below. Every enquiry is checked against your exact model and part number.</p></div>
+  <div className="fleet-redesign-workbench">
+   <div className="fleet-redesign-main">
+    <div className="fleet-redesign-ambient">EUROPEAN<br/>ENGINEERING</div>
+    <div className="fleet-redesign-active">
+     <span>YOUR SELECTED MAKE</span>
+     <AnimatePresence mode="wait" initial={false}>
+      <motion.div key={active} initial={reduce?false:{opacity:0,x:22}} animate={{opacity:1,x:0}} exit={reduce?undefined:{opacity:0,x:-22}} transition={{duration:reduce?0:.35}}>
+       <VehicleLogo name={active}/><h3>{active}</h3>
+      </motion.div>
+     </AnimatePresence>
+     <p>Find engine, braking, cooling, suspension and other spare parts for your vehicle.</p>
+     <Link to={`/products?make=${encodeURIComponent(active)}`}>BROWSE {active.toUpperCase()} PARTS <ArrowUpRight size={19}/></Link>
     </div>
-    <div ref={trackRef} className="vehicle-carousel-track" aria-live="polite">{visible.map((name,offset)=><button type="button" aria-pressed={(selectedMake||activeMake)===name} className={'vehicle-carousel-card '+((selectedMake||activeMake)===name?'vehicle-carousel-card--selected':'')} key={name} onClick={()=>pick(name)}>
-     <span className="vehicle-carousel-num">{String(featured.indexOf(name)+1).padStart(2,'0')}</span><VehicleLogo name={name}/><span className="vehicle-carousel-name">{name}</span><MousePointerClick size={17}/>
-    </button>)}</div>
-    <div className="carousel-progress" role="group" aria-label="Select slide">{featured.map((name,i)=><button type="button" aria-label={`Show ${name}`} aria-pressed={i===index} className={index===i?'active':''} key={name} onClick={()=>{setIndex(i);setAutoPlay(false)}}/>)}</div>
-    <div className="vehicle-selection"><span>SELECTED MAKE</span><VehicleLogo name={selectedMake||activeMake}/><strong>{selectedMake||activeMake}</strong><Link to={`/products?make=${encodeURIComponent(selectedMake||activeMake)}`}>VIEW PARTS & ENQUIRE <ArrowUpRight size={16}/></Link></div>
+    <span className="fleet-redesign-corner"><CarFront size={16}/> COMPATIBILITY CONFIRMATION REQUIRED</span>
    </div>
-   <div className="fleet-note"><span>OTHER MAKE? ASK US ABOUT SOURCING.</span><Link to="/contact">REQUEST A PART <ArrowUpRight size={17}/></Link></div>
+   <div className="fleet-redesign-side">
+    <div className="fleet-redesign-side-header"><span>01 / CHOOSE A MARQUE</span><div><button aria-label="Previous vehicle makes" type="button" onClick={()=>shift(-1)}><ChevronLeft/></button><button aria-label="Next vehicle makes" type="button" onClick={()=>shift(1)}><ChevronRight/></button></div></div>
+    <div className="fleet-redesign-makes">{visible.map(name=><button key={name} type="button" aria-pressed={active===name} className={active===name?'selected':''} onClick={()=>choose(name)}><VehicleLogo name={name}/><span>{name}</span><ArrowUpRight size={15}/></button>)}</div>
+    <div className="fleet-redesign-foot"><span>DON'T SEE YOUR MAKE?</span><Link to="/imports">WE CAN SOURCE ON REQUEST <ArrowUpRight size={16}/></Link></div>
+   </div>
+  </div>
+  <div className="fleet-system-links"><span>POPULAR COMPONENT SYSTEMS</span><div>{categories.slice(0,6).map(c=><Link key={c.id} to={`/products/${c.id}?make=${encodeURIComponent(active)}`}>{c.short}<ArrowUpRight size={14}/></Link>)}</div></div>
  </section>;
 }
