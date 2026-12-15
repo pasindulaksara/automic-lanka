@@ -1,0 +1,44 @@
+/* UI UX Pro Max inspired polish: coherent premium automotive visual system */
+:root{--automic-carbon:#0c1118;--automic-graphite:#19222d;--automic-paper:#efede8;--automic-amber:#f4a915;--automic-border:#d4d8d9}
+.page-hero--premium{overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 82% 36%,#263241 0%,#111820 49%,#090d12 100%)}
+.page-hero--premium h1{max-width:1100px;letter-spacing:-.025em;text-wrap:balance;position:relative;z-index:1}
+.page-hero--premium p{max-width:640px;line-height:1.7;font-size:clamp(14px,1vw,17px)}
+.page-hero--premium .page-hero-watermark{pointer-events:none}
+.product-card--premium{border-color:#d3d6d7;background:#fff;transition:border-color .25s,box-shadow .25s;will-change:transform}
+.product-card--premium:hover{border-color:#b38b31;box-shadow:0 24px 55px rgba(15,24,34,.16)}
+.product-card--premium .product-photo{height:220px;overflow:hidden}
+.product-card--premium .product-card-top{font-size:11px;letter-spacing:.08em;padding:22px 22px 14px}
+.product-card--premium .product-card-content{padding:22px 24px 28px}
+.product-card--premium .product-card-content p{line-height:1.7;font-size:13px;min-height:0}
+.product-card--premium .chips span{font-size:10px;padding:8px 10px}
+.product-card--premium .product-card-content>a{min-height:48px;border-top:1px solid #e6e8e9;margin-top:28px;padding-top:16px;font-size:11px}
+.detail-section--premium,.detail-section:has(.sku-explorer--premium){background:var(--automic-paper)}
+.detail-section .detail-overview h2{font-size:clamp(60px,7.1vw,108px);text-wrap:balance}
+.sku-explorer--premium{background:#f8f7f4;border:1px solid #d5d5d1;padding:clamp(17px,2.3vw,32px);margin-top:25px}
+.sku-explorer__toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #d8dbdd;padding-bottom:20px}
+.sku-explorer__toolbar>div{display:flex;align-items:center;gap:12px;color:#1c2631;font-size:11px;letter-spacing:.09em}
+.sku-explorer__toolbar>span{font-size:11px;color:#6c7580;font-variant-numeric:tabular-nums}
+.sku-explorer--premium .sku-explorer__filters{border-top:0;padding:20px 0 0}
+.sku-explorer--premium .sku-explorer__types button{min-height:44px;border:1px solid #cbd0d2;background:#fff;font-size:11px;transition:background .2s,border-color .2s}
+.sku-explorer--premium .sku-explorer__types button.selected{background:#121a24;color:#fff;border-color:#121a24}
+.sku-explorer--premium .sku-search{min-height:46px}
+.sku-explorer--premium .sku-grid{gap:16px}
+.sku-card--premium{border:1px solid #d8dcdf;background:white;box-shadow:none}
+.sku-card--premium:focus-within{outline:2px solid #c38a0d;outline-offset:2px}
+.sku-card--premium .sku-card__media{height:clamp(220px,18vw,300px);background:radial-gradient(ellipse at 50% 44%,#f4f5f5,#dce0e3);position:relative}
+.sku-card--premium .sku-card__awaiting{color:#5c6772;gap:17px}
+.sku-card--premium .sku-card__awaiting svg{opacity:.42}
+.sku-card__visual-label{position:absolute;bottom:13px;left:16px;background:#fff;padding:7px 9px;color:#65717e;font-size:9px;letter-spacing:.08em;font-weight:700}
+.sku-card--premium .sku-card__content{padding:clamp(18px,2vw,27px)}
+.sku-card--premium h3{font-size:clamp(32px,2.4vw,45px);line-height:1.02;letter-spacing:-.01em}
+.sku-card--premium .sku-card__content dl{gap:11px;margin-top:6px}
+.sku-card--premium .sku-card__content dl div{font-size:12px}
+.sku-card--premium .sku-card__action{min-height:50px;align-items:center;background:#121a24;font-size:11px;letter-spacing:.03em}
+.sku-card--premium .sku-card__action:hover{background:#293847}
+.catalog{background:var(--automic-paper)}
+.catalog .catalog-intro h2{text-wrap:balance}
+.catalog-cta .btn,.header-cta,.hero-buttons .btn{min-height:48px}
+:where(a,button,input,select):focus-visible{outline:3px solid #e0a21c;outline-offset:3px}
+@media(max-width:900px){.sku-explorer__toolbar{flex-wrap:wrap}.sku-explorer--premium .sku-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.page-hero--premium h1{font-size:clamp(55px,12vw,85px)}.sku-explorer--premium{padding:15px}.sku-explorer--premium .sku-grid{grid-template-columns:1fr}.sku-card--premium .sku-card__media{height:260px}.sku-explorer__toolbar>span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.product-card--premium,.sku-card--premium{transition:none!important;will-change:auto}}
